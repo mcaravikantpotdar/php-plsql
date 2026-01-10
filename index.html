@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PHP vs PL/SQL Basics</title>
     <style>
-        /* --- 1. RESET & CORE --- */
+        /* --- 1. RESET & LAYOUT --- */
         * { box-sizing: border-box; }
         body { 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
@@ -37,7 +37,7 @@
             background-color: #1a252f; 
             border-bottom: 1px solid #34495e; 
             font-size: 1.1rem; 
-            text-align: center;
+            text-align: center; 
         }
         #sidebar ul { list-style: none; padding: 0; margin: 0; overflow-y: auto; flex: 1; }
         #sidebar li { 
@@ -45,7 +45,7 @@
             border-bottom: 1px solid #34495e; 
             cursor: pointer; 
             font-size: 0.9rem; 
-            transition: background 0.2s;
+            transition: background 0.2s; 
         }
         #sidebar li:hover { background-color: #34495e; }
 
@@ -55,7 +55,7 @@
             display: flex; 
             flex-direction: column; 
             width: 100%; 
-            transition: margin-left 0.3s;
+            transition: margin-left 0.3s; 
         }
         
         /* Navigation */
@@ -83,7 +83,7 @@
         .btn-nav { background-color: #3498db; }
         .btn-nav:disabled { background-color: #bdc3c7; cursor: not-allowed; }
 
-        /* Content Area */
+        /* Content Display */
         #display { padding: 30px; overflow-y: auto; flex: 1; }
         .card { 
             background: #ffffff; 
@@ -101,7 +101,7 @@
             margin-bottom: 25px; 
         }
 
-        /* --- 4. CODE BOX LAYOUT --- */
+        /* --- 4. CODE BOX STYLING --- */
         .row { 
             display: flex; 
             gap: 20px; 
@@ -118,7 +118,7 @@
             margin-bottom: 8px; 
             font-size: 0.95rem; 
             text-transform: uppercase; 
-            letter-spacing: 0.5px;
+            letter-spacing: 0.5px; 
             border-bottom: 2px solid #eee;
             padding-bottom: 5px;
         }
@@ -146,7 +146,7 @@
             border-left: 5px solid #00b894; 
             font-family: 'Consolas', monospace; 
             text-align: left; 
-            white-space: pre-wrap;
+            white-space: pre-wrap; 
         }
         .out-lbl { 
             display: block; 
@@ -187,7 +187,7 @@
         </div>
     </div>
     <div id="display">
-        <div id="landing-content" class="landing">
+        <div class="landing">
             <h1>PHP vs PL/SQL Basics</h1>
             <p>A Guide for School Students</p>
             <p style="font-size: 1rem; margin-top: 30px;">Choose a lesson from the menu to begin.</p>
@@ -196,354 +196,369 @@
 </div>
 
 <script>
-/* --- Syntax Helpers --- */
-const _k = t => `<span class="k">${t}</span>`; 
-const _v = t => `<span class="v">${t}</span>`; 
-const _s = t => `<span class="s">${t}</span>`; 
-const _n = t => `<span class="n">${t}</span>`; 
-const _o = t => `<span class="o">${t}</span>`;
-const _tag = t => `<span class="tag">${t}</span>`;
+document.addEventListener('DOMContentLoaded', () => {
 
-/* --- Wrappers --- */
-const phpStart = _tag('&lt;?php');
-const phpEnd = _tag('?&gt;');
-const phpIf = (cond, body) => `${_k('if')} (${cond})\n{\n${body}\n}`;
-const phpElse = (body) => `${_k('else')}\n{\n${body}\n}`;
-const phpElseIf = (cond, body) => `${_k('elseif')} (${cond})\n{\n${body}\n}`;
+    /* --- SYNTAX HELPERS --- */
+    const _k = t => `<span class="k">${t}</span>`; 
+    const _v = t => `<span class="v">${t}</span>`; 
+    const _s = t => `<span class="s">${t}</span>`; 
+    const _n = t => `<span class="n">${t}</span>`; 
+    const _o = t => `<span class="o">${t}</span>`;
+    const _tag = t => `<span class="tag">${t}</span>`;
 
-const sqlWrap = (decl, body) => `${_k('DECLARE')}\n${decl}\n${_k('BEGIN')}\n${body}\n${_k('END')};`;
-const sqlIf = (cond, body) => `${_k('IF')} (${cond}) ${_k('THEN')}\n    ${body}`;
-const sqlElse = (body) => `${_k('ELSE')}\n    ${body}`;
-const sqlElsif = (cond, body) => `${_k('ELSIF')} (${cond}) ${_k('THEN')}\n    ${body}`;
+    /* --- WRAPPERS --- */
+    const phpStart = _tag('&lt;?php');
+    const phpEnd = _tag('?&gt;');
+    
+    // Strict Allman Style: New lines for braces and keywords
+    const phpIf = (cond, body) => `${_k('if')} (${cond})\n    {\n${body}\n    }`;
+    const phpElse = (body) => `\n    ${_k('else')}\n    {\n${body}\n    }`;
+    const phpElseIf = (cond, body) => `\n    ${_k('elseif')} (${cond})\n    {\n${body}\n    }`;
 
-/* --- Output Generator (Full Vertical Lists) --- */
-function genSeq(start, end, step, op = '+') {
-    let res = [];
-    if(op === '+') { for(let i=start; i<=end; i+=step) res.push(i); }
-    if(op === '-') { for(let i=start; i>=end; i-=step) res.push(i); }
-    return res.join('\n');
-}
+    const sqlWrap = (decl, body) => `${_k('DECLARE')}\n${decl}\n${_k('BEGIN')}\n${body}\n${_k('END')};`;
+    const sqlIf = (cond, body) => `${_k('IF')} (${cond}) ${_k('THEN')}\n    ${body}`;
+    const sqlElse = (body) => `${_k('ELSE')}\n    ${body}`;
+    const sqlElsif = (cond, body) => `${_k('ELSIF')} (${cond}) ${_k('THEN')}\n    ${body}`;
 
-/* --- LESSON DATA --- */
-const lessons = [
-    {
-        t: "1. String Concatenation",
-        p: `${phpStart}\n    ${_v('$S1')} ${_o('=')} ${_s('"I love"')};\n    ${_v('$S2')} ${_o('=')} ${_s('" my country "')};\n    ${_v('$S3')} ${_o('=')} ${_v('$S1')} ${_o('.')} ${_v('$S2')};\n    ${_k('echo')} ${_v('$S3')} ${_o('.')} ${_s('"India"')};\n${phpEnd}`,
-        s: sqlWrap(`    ${_v('S1')} ${_k('VARCHAR2')}(${_n(20)}) ${_o(':=')} ${_s("'I love'")};\n    ${_v('S2')} ${_k('VARCHAR2')}(${_n(20)}) ${_o(':=')} ${_s("' my country '")};\n    ${_v('S3')} ${_k('VARCHAR2')}(${_n(50)});`, `    ${_v('S3')} ${_o(':=')} ${_v('S1')} ${_o('||')} ${_v('S2')};\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('S3')} ${_o('||')} ${_s("'India'")});`),
-        o: "I love my country India"
-    },
-    {
-        t: "2. Arithmetic Operators",
-        p: `${phpStart}\n    ${_v('$a')} ${_o('=')} ${_n(5)};\n    ${_v('$b')} ${_o('=')} ${_n(2)};\n\n    ${_k('echo')} ${_s('"Addition "')} ${_o('.')} (${_v('$a')} ${_o('+')} ${_v('$b')});\n    ${_k('echo')} ${_s('"&lt;br&gt;Subtraction "')} ${_o('.')} (${_v('$a')} ${_o('-')} ${_v('$b')});\n    ${_k('echo')} ${_s('"&lt;br&gt;Multiplication "')} ${_o('.')} (${_v('$a')} ${_o('*')} ${_v('$b')});\n    ${_k('echo')} ${_s('"&lt;br&gt;Division "')} ${_o('.')} (${_v('$a')} ${_o('/')} ${_v('$b')});\n    ${_k('echo')} ${_s('"&lt;br&gt;Modulus "')} ${_o('.')} (${_v('$a')} ${_o('%')} ${_v('$b')});\n    ${_k('echo')} ${_s('"&lt;br&gt;Exponent "')} ${_o('.')} (${_v('$a')} ${_o('**')} ${_v('$b')});\n${phpEnd}`,
-        s: sqlWrap(`    ${_v('a')} ${_k('NUMBER')} ${_o(':=')} ${_n(5)};\n    ${_v('b')} ${_k('NUMBER')} ${_o(':=')} ${_n(2)};`, `    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Addition '")} ${_o('||')} (${_v('a')} ${_o('+')} ${_v('b')}));\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Subtraction '")} ${_o('||')} (${_v('a')} ${_o('-')} ${_v('b')}));\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Multiplication '")} ${_o('||')} (${_v('a')} ${_o('*')} ${_v('b')}));\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Division '")} ${_o('||')} (${_v('a')} ${_o('/')} ${_v('b')}));\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Modulus '")} ${_o('||')} ${_k('MOD')}(${_v('a')}, ${_v('b')}));\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Exponent '")} ${_o('||')} ${_k('POWER')}(${_v('a')}, ${_v('b')}));`),
-        o: "Addition 7\nSubtraction 3\nMultiplication 10\nDivision 2.5\nModulus 1\nExponent 25"
-    },
-    {
-        t: "3. Vote or Not",
-        p: `${phpStart}\n    ${_v('$age')} ${_o('=')} ${_n(22)};\n    ` + 
-           phpIf(`${_v('$age')} ${_o('>=')} ${_n(18)}`, `        ${_k('echo')} ${_s('"Yes, you can vote"')};`) + `    ` +
-           phpElse(`        ${_k('echo')} ${_s('"No, you cannot vote"')};`) + `${phpEnd}`,
-        s: sqlWrap(`    ${_v('age')} ${_k('NUMBER')} ${_o(':=')} ${_n(22)};`, 
-           sqlIf(`${_v('age')} ${_o('>=')} ${_n(18)}`, `${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Yes, you can vote'")});`) + `\n` +
-           sqlElse(`${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'No, you cannot vote'")});`) + `\n    ${_k('END IF')};`),
-        o: "Yes, you can vote"
-    },
-    {
-        t: "4. Even or Odd",
-        p: `${phpStart}\n    ${_v('$a')} ${_o('=')} ${_n(31)};\n    ` +
-           phpIf(`${_v('$a')} ${_o('%')} ${_n(2)} ${_o('==')} ${_n(0)}`, `        ${_k('echo')} ${_s('"Even"')};`) + `    ` +
-           phpElse(`        ${_k('echo')} ${_s('"Odd"')};`) + `${phpEnd}`,
-        s: sqlWrap(`    ${_v('a')} ${_k('NUMBER')} ${_o(':=')} ${_n(31)};`, 
-           sqlIf(`${_k('MOD')}(${_v('a')}, ${_n(2)}) ${_o('=')} ${_n(0)}`, `${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Even'")});`) + `\n` +
-           sqlElse(`${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Odd'")});`) + `\n    ${_k('END IF')};`),
-        o: "Odd"
-    },
-    {
-        t: "5. Leap Year",
-        p: `${phpStart}\n    ${_v('$y')} ${_o('=')} ${_n(2025)};\n    ` +
-           phpIf(`${_v('$y')} ${_o('%')} ${_n(4)} ${_o('==')} ${_n(0)}`, `        ${_k('echo')} ${_s('"Leap"')};`) + `    ` +
-           phpElse(`        ${_k('echo')} ${_s('"Not Leap"')};`) + `${phpEnd}`,
-        s: sqlWrap(`    ${_v('y')} ${_k('NUMBER')} ${_o(':=')} ${_n(2025)};`,
-           sqlIf(`${_k('MOD')}(${_v('y')}, ${_n(4)}) ${_o('=')} ${_n(0)}`, `${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Leap'")});`) + `\n` +
-           sqlElse(`${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Not Leap'")});`) + `\n    ${_k('END IF')};`),
-        o: "Not Leap"
-    },
-    {
-        t: "6. Distinction / Pass / Fail",
-        p: `${phpStart}\n    ${_v('$m')} ${_o('=')} ${_n(75)};\n    ` +
-           phpIf(`${_v('$m')} ${_o('>=')} ${_n(85)}`, `        ${_k('echo')} ${_s('"Distinction"')};`) + `    ` +
-           phpElseIf(`${_v('$m')} ${_o('>=')} ${_n(33)}`, `        ${_k('echo')} ${_s('"Pass"')};`) + `    ` +
-           phpElse(`        ${_k('echo')} ${_s('"Fail"')};`) + `${phpEnd}`,
-        s: sqlWrap(`    ${_v('m')} ${_k('NUMBER')} ${_o(':=')} ${_n(75)};`, 
-           sqlIf(`${_v('m')} ${_o('>=')} ${_n(85)}`, `${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Distinction'")});`) + `\n` +
-           sqlElsif(`${_v('m')} ${_o('>=')} ${_n(33)}`, `${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Pass'")});`) + `\n` +
-           sqlElse(`${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Fail'")});`) + `\n    ${_k('END IF')};`),
-        o: "Pass"
-    },
-    {
-        t: "7. Grading System",
-        p: `${phpStart}\n    ${_v('$m')} ${_o('=')} ${_n(59)};\n    ` +
-           phpIf(`${_v('$m')} ${_o('>=')} ${_n(90)}`, `        ${_k('echo')} ${_s('"Grade - A"')};`) + `    ` +
-           phpElseIf(`${_v('$m')} ${_o('>=')} ${_n(70)}`, `        ${_k('echo')} ${_s('"Grade - B"')};`) + `    ` +
-           phpElseIf(`${_v('$m')} ${_o('>=')} ${_n(50)}`, `        ${_k('echo')} ${_s('"Grade - C"')};`) + `    ` +
-           phpElseIf(`${_v('$m')} ${_o('>=')} ${_n(40)}`, `        ${_k('echo')} ${_s('"Grade - D"')};`) + `    ` +
-           phpElse(`        ${_k('echo')} ${_s('"Grade - E"')};`) + `${phpEnd}`,
-        s: sqlWrap(`    ${_v('m')} ${_k('NUMBER')} ${_o(':=')} ${_n(59)};`, `    ${_k('IF')} (${_v('m')} ${_o('>=')} ${_n(90)}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Grade - A'")});\n    ${_k('ELSIF')} (${_v('m')} ${_o('>=')} ${_n(70)}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Grade - B'")});\n    ${_k('ELSIF')} (${_v('m')} ${_o('>=')} ${_n(50)}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Grade - C'")});\n    ${_k('ELSIF')} (${_v('m')} ${_o('>=')} ${_n(40)}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Grade - D'")});\n    ${_k('ELSE')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Grade - E'")});\n    ${_k('END IF')};`),
-        o: "Grade - C"
-    },
-    {
-        t: "8. Greatest of Three Numbers",
-        p: `${phpStart}\n    ${_v('$N_1')} ${_o('=')} ${_n(1000)};\n    ${_v('$N_2')} ${_o('=')} ${_n(20000)};\n    ${_v('$N_3')} ${_o('=')} ${_n(3000)};\n    ` +
-           phpIf(`${_v('$N_1')} ${_o('>')} ${_v('$N_2')} ${_o('&&')} ${_v('$N_1')} ${_o('>')} ${_v('$N_3')}`, `        ${_k('echo')} ${_v('$N_1')} ${_o('.')} ${_s('" is Greatest"')};`) + `    ` +
-           phpElseIf(`${_v('$N_2')} ${_o('>')} ${_v('$N_1')} ${_o('&&')} ${_v('$N_2')} ${_o('>')} ${_v('$N_3')}`, `        ${_k('echo')} ${_v('$N_2')} ${_o('.')} ${_s('" is Greatest"')};`) + `    ` +
-           phpElse(`        ${_k('echo')} ${_v('$N_3')} ${_o('.')} ${_s('" is Greatest"')};`) + `${phpEnd}`,
-        s: sqlWrap(`    ${_v('N_1')} ${_k('NUMBER')} ${_o(':=')} ${_n(1000)};\n    ${_v('N_2')} ${_k('NUMBER')} ${_o(':=')} ${_n(20000)};\n    ${_v('N_3')} ${_k('NUMBER')} ${_o(':=')} ${_n(3000)};`, `    ${_k('IF')} (${_v('N_1')} ${_o('>')} ${_v('N_2')} ${_k('AND')} ${_v('N_1')} ${_o('>')} ${_v('N_3')}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N_1')} ${_o('||')} ${_s("' is Greatest'")});\n    ${_k('ELSIF')} (${_v('N_2')} ${_o('>')} ${_v('N_1')} ${_k('AND')} ${_v('N_2')} ${_o('>')} ${_v('N_3')}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N_2')} ${_o('||')} ${_s("' is Greatest'")});\n    ${_k('ELSE')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N_3')} ${_o('||')} ${_s("' is Greatest'")});\n    ${_k('END IF')};`),
-        o: "20000 is Greatest"
-    },
-    {
-        t: "9. Smallest of Three",
-        p: `${phpStart}\n    ${_v('$N_1')} ${_o('=')} ${_n(1000)};\n    ${_v('$N_2')} ${_o('=')} ${_n(20000)};\n    ${_v('$N_3')} ${_o('=')} ${_n(3000)};\n    ` +
-           phpIf(`${_v('$N_1')} ${_o('<')} ${_v('$N_2')} ${_o('&&')} ${_v('$N_1')} ${_o('<')} ${_v('$N_3')}`, `        ${_k('echo')} ${_v('$N_1')} ${_o('.')} ${_s('" is Smallest"')};`) + `    ` +
-           phpElseIf(`${_v('$N_2')} ${_o('<')} ${_v('$N_1')} ${_o('&&')} ${_v('$N_2')} ${_o('<')} ${_v('$N_3')}`, `        ${_k('echo')} ${_v('$N_2')} ${_o('.')} ${_s('" is Smallest"')};`) + `    ` +
-           phpElse(`        ${_k('echo')} ${_v('$N_3')} ${_o('.')} ${_s('" is Smallest"')};`) + `${phpEnd}`,
-        s: sqlWrap(`    ${_v('N_1')} ${_k('NUMBER')} ${_o(':=')} ${_n(1000)};\n    ${_v('N_2')} ${_k('NUMBER')} ${_o(':=')} ${_n(20000)};\n    ${_v('N_3')} ${_k('NUMBER')} ${_o(':=')} ${_n(3000)};`, `    ${_k('IF')} (${_v('N_1')} ${_o('<')} ${_v('N_2')} ${_k('AND')} ${_v('N_1')} ${_o('<')} ${_v('N_3')}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N_1')} ${_o('||')} ${_s("' is Smallest'")});\n    ${_k('ELSIF')} (${_v('N_2')} ${_o('<')} ${_v('N_1')} ${_k('AND')} ${_v('N_2')} ${_o('<')} ${_v('N_3')}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N_2')} ${_o('||')} ${_s("' is Smallest'")});\n    ${_k('ELSE')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N_3')} ${_o('||')} ${_s("' is Smallest'")});\n    ${_k('END IF')};`),
-        o: "1000 is Smallest"
-    },
-    {
-        t: "10. Day of Week",
-        p: `${phpStart}\n    ${_v('$D')} ${_o('=')} ${_n(5)};\n    ${_k('switch')} (${_v('$D')})\n    {\n` +
-           `        ${_k('case')} ${_n(1)}:\n            ${_k('echo')} ${_s('"Monday"')};\n            ${_k('break')};\n` +
-           `        ${_k('case')} ${_n(2)}:\n            ${_k('echo')} ${_s('"Tuesday"')};\n            ${_k('break')};\n` +
-           `        ${_k('case')} ${_n(3)}:\n            ${_k('echo')} ${_s('"Wednesday"')};\n            ${_k('break')};\n` +
-           `        ${_k('case')} ${_n(4)}:\n            ${_k('echo')} ${_s('"Thursday"')};\n            ${_k('break')};\n` +
-           `        ${_k('case')} ${_n(5)}:\n            ${_k('echo')} ${_s('"Friday"')};\n            ${_k('break')};\n` +
-           `        ${_k('case')} ${_n(6)}:\n            ${_k('echo')} ${_s('"Saturday"')};\n            ${_k('break')};\n` +
-           `        ${_k('case')} ${_n(7)}:\n            ${_k('echo')} ${_s('"Sunday"')};\n            ${_k('break')};\n` +
-           `        ${_k('default')}:\n            ${_k('echo')} ${_s('"Invalid Number"')};\n    }\n${phpEnd}`,
-        s: sqlWrap(`    ${_v('D')} ${_k('NUMBER')} ${_o(':=')} ${_n(5)};`, `    ${_k('CASE')} ${_v('D')}\n        ${_k('WHEN')} ${_n(1)} ${_k('THEN')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Monday'")});\n        ${_k('WHEN')} ${_n(2)} ${_k('THEN')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Tuesday'")});\n        ${_k('WHEN')} ${_n(3)} ${_k('THEN')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Wednesday'")});\n        ${_k('WHEN')} ${_n(4)} ${_k('THEN')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Thursday'")});\n        ${_k('WHEN')} ${_n(5)} ${_k('THEN')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Friday'")});\n        ${_k('WHEN')} ${_n(6)} ${_k('THEN')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Saturday'")});\n        ${_k('WHEN')} ${_n(7)} ${_k('THEN')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Sunday'")});\n        ${_k('ELSE')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Invalid Number'")});\n    ${_k('END CASE')};`),
-        o: "Friday"
-    },
-    {
-        t: "11. Area of Rectangle",
-        p: `${phpStart}\n    ${_v('$L')} ${_o('=')} ${_n(50)};\n    ${_v('$W')} ${_o('=')} ${_n(20)};\n    ${_v('$A')} ${_o('=')} ${_v('$L')} ${_o('*')} ${_v('$W')};\n    ${_k('echo')} ${_s('"Area = "')} ${_o('.')} ${_v('$A')};\n${phpEnd}`,
-        s: sqlWrap(`    ${_v('L')} ${_k('NUMBER')} ${_o(':=')} ${_n(50)};\n    ${_v('W')} ${_k('NUMBER')} ${_o(':=')} ${_n(20)};\n    ${_v('A')} ${_k('NUMBER')};`, `    ${_v('A')} ${_o(':=')} ${_v('L')} ${_o('*')} ${_v('W')};\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Area = '")} ${_o('||')} ${_v('A')});`),
-        o: "Area = 1000"
-    },
-    {
-        t: "12. Area of Square",
-        p: `${phpStart}\n    ${_v('$S')} ${_o('=')} ${_n(70)};\n    ${_v('$Ar')} ${_o('=')} ${_v('$S')} ${_o('*')} ${_v('$S')};\n    ${_k('echo')} ${_s('"Area = "')} ${_o('.')} ${_v('$Ar')};\n${phpEnd}`,
-        s: sqlWrap(`    ${_v('S')} ${_k('NUMBER')} ${_o(':=')} ${_n(70)};\n    ${_v('Ar')} ${_k('NUMBER')};`, `    ${_v('Ar')} ${_o(':=')} ${_v('S')} ${_o('*')} ${_v('S')};\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Area = '")} ${_o('||')} ${_v('Ar')});`),
-        o: "Area = 4900"
-    },
-    {
-        t: "13. Area of Triangle",
-        p: `${phpStart}\n    ${_v('$H')} ${_o('=')} ${_n(40)};\n    ${_v('$B')} ${_o('=')} ${_n(20)};\n    ${_v('$AR')} ${_o('=')} ${_n(0.5)} ${_o('*')} ${_v('$B')} ${_o('*')} ${_v('$H')};\n    ${_k('echo')} ${_s('"Area = "')} ${_o('.')} ${_v('$AR')};\n${phpEnd}`,
-        s: sqlWrap(`    ${_v('H')} ${_k('NUMBER')} ${_o(':=')} ${_n(40)};\n    ${_v('B')} ${_k('NUMBER')} ${_o(':=')} ${_n(20)};\n    ${_v('AR')} ${_k('NUMBER')};`, `    ${_v('AR')} ${_o(':=')} ${_n(0.5)} ${_o('*')} ${_v('B')} ${_o('*')} ${_v('H')};\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Area = '")} ${_o('||')} ${_v('AR')});`),
-        o: "Area = 400"
-    },
-    {
-        t: "14. Area of Circle",
-        p: `${phpStart}\n    ${_v('$Rad')} ${_o('=')} ${_n(10)};\n    ${_v('$A')} ${_o('=')} ${_n(3.14)} ${_o('*')} ${_v('$Rad')} ${_o('**')} ${_n(2)};\n    ${_k('echo')} ${_s('"Area = "')} ${_o('.')} ${_v('$A')};\n${phpEnd}`,
-        s: sqlWrap(`    ${_v('Rad')} ${_k('NUMBER')} ${_o(':=')} ${_n(10)};\n    ${_v('A')} ${_k('NUMBER')};`, `    ${_v('A')} ${_o(':=')} ${_n(3.14)} ${_o('*')} ${_k('POWER')}(${_v('Rad')}, ${_n(2)});\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Area = '")} ${_o('||')} ${_v('A')});`),
-        o: "Area = 314"
-    },
-    {
-        t: "15. Natural Number Series",
-        loops: [
-            {
-                nPHP: "Do-While Loop",
-                nSQL: "Basic Loop",
-                p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(1)};\n    ${_k('do')}\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('++')};\n    }\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(20)});\n${phpEnd}`,
-                s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(1)};`, `    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(1)};\n        ${_k('EXIT WHEN')} ${_v('N')} ${_o('>')} ${_n(20)};\n    ${_k('END LOOP')};`)
-            },
-            {
-                nPHP: "While Loop",
-                nSQL: "While Loop",
-                p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(1)};\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(20)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('++')};\n    }\n${phpEnd}`,
-                s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(1)};`, `    ${_k('WHILE')} (${_v('N')} ${_o('<=')} ${_n(20)})\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(1)};\n    ${_k('END LOOP')};`)
-            },
-            {
-                nPHP: "For Loop",
-                nSQL: "For Loop",
-                p: `${phpStart}\n    ${_k('for')} (${_v('$N')} ${_o('=')} ${_n(1)}; ${_v('$N')} ${_o('<=')} ${_n(20)}; ${_v('$N')} ${_o('++')})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n    }\n${phpEnd}`,
-                s: sqlWrap(``, `    ${_k('FOR')} ${_v('N')} ${_k('IN')} ${_n(1)}..${_n(20)}\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n    ${_k('END LOOP')};`)
-            }
-        ],
-        o: genSeq(1, 20, 1)
-    },
-    {
-        t: "16. Even Number Series",
-        loops: [
-            {
-                nPHP: "Do-While Loop",
-                nSQL: "Basic Loop",
-                p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(2)};\n    ${_k('do')}\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('+=')} ${_n(2)};\n    }\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(20)});\n${phpEnd}`,
-                s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(2)};`, `    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(2)};\n        ${_k('EXIT WHEN')} ${_v('N')} ${_o('>')} ${_n(20)};\n    ${_k('END LOOP')};`)
-            },
-            {
-                nPHP: "While Loop",
-                nSQL: "While Loop",
-                p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(2)};\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(20)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('+=')} ${_n(2)};\n    }\n${phpEnd}`,
-                s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(2)};`, `    ${_k('WHILE')} (${_v('N')} ${_o('<=')} ${_n(20)})\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(2)};\n    ${_k('END LOOP')};`)
-            },
-            {
-                nPHP: "For Loop",
-                nSQL: "For Loop",
-                p: `${phpStart}\n    ${_k('for')} (${_v('$N')} ${_o('=')} ${_n(2)}; ${_v('$N')} ${_o('<=')} ${_n(20)}; ${_v('$N')} ${_o('+=')} ${_n(2)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n    }\n${phpEnd}`,
-                s: sqlWrap(``, `    ${_k('FOR')} ${_v('I')} ${_k('IN')} ${_n(1)}..${_n(10)}\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('I')} ${_o('*')} ${_n(2)});\n    ${_k('END LOOP')};`)
-            }
-        ],
-        o: genSeq(2, 20, 2)
-    },
-    {
-        t: "17. Odd Number Series",
-        loops: [
-            {
-                nPHP: "Do-While Loop",
-                nSQL: "Basic Loop",
-                p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(1)};\n    ${_k('do')}\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('+=')} ${_n(2)};\n    }\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(20)});\n${phpEnd}`,
-                s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(1)};`, `    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(2)};\n        ${_k('EXIT WHEN')} ${_v('N')} ${_o('>')} ${_n(20)};\n    ${_k('END LOOP')};`)
-            },
-            {
-                nPHP: "While Loop",
-                nSQL: "While Loop",
-                p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(1)};\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(20)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('+=')} ${_n(2)};\n    }\n${phpEnd}`,
-                s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(1)};`, `    ${_k('WHILE')} (${_v('N')} ${_o('<=')} ${_n(20)})\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(2)};\n    ${_k('END LOOP')};`)
-            },
-            {
-                nPHP: "For Loop",
-                nSQL: "For Loop",
-                p: `${phpStart}\n    ${_k('for')} (${_v('$N')} ${_o('=')} ${_n(1)}; ${_v('$N')} ${_o('<=')} ${_n(20)}; ${_v('$N')} ${_o('+=')} ${_n(2)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n    }\n${phpEnd}`,
-                s: sqlWrap(``, `    ${_k('FOR')} ${_v('I')} ${_k('IN')} ${_n(0)}..${_n(9)}\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('I')} ${_o('*')} ${_n(2)} ${_o('+')} ${_n(1)});\n    ${_k('END LOOP')};`)
-            }
-        ],
-        o: genSeq(1, 19, 2)
-    },
-    {
-        t: "18. Table of a Number",
-        loops: [
-            {
-                nPHP: "Do-While Loop (Table of 3)",
-                nSQL: "Basic Loop (Table of 3)",
-                p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(3)};\n    ${_k('do')}\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('+=')} ${_n(3)};\n    }\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(30)});\n${phpEnd}`,
-                s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(3)};`, `    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(3)};\n        ${_k('EXIT WHEN')} ${_v('N')} ${_o('>')} ${_n(30)};\n    ${_k('END LOOP')};`)
-            },
-            {
-                nPHP: "While Loop (Table of 5)",
-                nSQL: "While Loop (Table of 5)",
-                p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(5)};\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(50)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('+=')} ${_n(5)};\n    }\n${phpEnd}`,
-                s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(5)};`, `    ${_k('WHILE')} (${_v('N')} ${_o('<=')} ${_n(50)})\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(5)};\n    ${_k('END LOOP')};`)
-            },
-            {
-                nPHP: "For Loop (Table of 11)",
-                nSQL: "For Loop (Table of 11)",
-                p: `${phpStart}\n    ${_k('for')} (${_v('$N')} ${_o('=')} ${_n(11)}; ${_v('$N')} ${_o('<=')} ${_n(110)}; ${_v('$N')} ${_o('+=')} ${_n(11)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n    }\n${phpEnd}`,
-                s: sqlWrap(``, `    ${_k('FOR')} ${_v('I')} ${_k('IN')} ${_n(1)}..${_n(10)}\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('I')} ${_o('*')} ${_n(11)});\n    ${_k('END LOOP')};`)
-            }
-        ],
-        o: genSeq(3, 30, 3) + "\n\n" + genSeq(5, 50, 5) + "\n\n" + genSeq(11, 110, 11)
-    },
-    {
-        t: "19. Series of Numbers",
-        loops: [
-            {
-                nPHP: "Do-While Loop (3, 8, 13 ... 48)",
-                nSQL: "Basic Loop (3, 8, 13 ... 48)",
-                p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(3)};\n    ${_k('do')}\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('+=')} ${_n(5)};\n    }\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(48)});\n${phpEnd}`,
-                s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(3)};`, `    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(5)};\n        ${_k('EXIT WHEN')} ${_v('N')} ${_o('>')} ${_n(48)};\n    ${_k('END LOOP')};`)
-            },
-            {
-                nPHP: "While Loop (4, 11, 18 ... 60)",
-                nSQL: "While Loop (4, 11, 18 ... 60)",
-                p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(4)};\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(60)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('+=')} ${_n(7)};\n    }\n${phpEnd}`,
-                s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(4)};`, `    ${_k('WHILE')} (${_v('N')} ${_o('<=')} ${_n(60)})\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(7)};\n    ${_k('END LOOP')};`)
-            },
-            {
-                nPHP: "For Loop (50, 45, 40 ... 5)",
-                nSQL: "For Loop (50, 45, 40 ... 5)",
-                p: `${phpStart}\n    ${_k('for')} (${_v('$N')} ${_o('=')} ${_n(50)}; ${_v('$N')} ${_o('>=')} ${_n(5)}; ${_v('$N')} ${_o('-=')} ${_n(5)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n    }\n${phpEnd}`,
-                s: sqlWrap(``, `    ${_k('FOR')} ${_v('I')} ${_k('IN')} ${_k('REVERSE')} ${_n(1)}..${_n(10)}\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('I')} ${_o('*')} ${_n(5)});\n    ${_k('END LOOP')};`)
-            }
-        ],
-        o: genSeq(3, 48, 5) + "\n\n" + genSeq(4, 60, 7) + "\n\n" + genSeq(50, 5, 5, '-')
-    },
-    {
-        t: "20. Sum of First Ten Natural Numbers",
-        loops: [
-            {
-                nPHP: "Do-While Loop",
-                nSQL: "Basic Loop",
-                p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(1)};\n    ${_v('$SUM')} ${_o('=')} ${_n(0)};\n    ${_k('do')}\n    {\n        ${_v('$SUM')} ${_o('+=')} ${_v('$N')};\n        ${_v('$N')} ${_o('++')};\n    }\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(10)});\n    ${_k('echo')} ${_v('$SUM')};\n${phpEnd}`,
-                s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(1)};\n    ${_v('SUM')} ${_k('NUMBER')} ${_o(':=')} ${_n(0)};`, `    ${_k('LOOP')}\n        ${_v('SUM')} ${_o(':=')} ${_v('SUM')} ${_o('+')} ${_v('N')};\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(1)};\n        ${_k('EXIT WHEN')} ${_v('N')} ${_o('>')} ${_n(10)};\n    ${_k('END LOOP')};\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('SUM')});`)
-            },
-            {
-                nPHP: "While Loop",
-                nSQL: "While Loop",
-                p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(1)};\n    ${_v('$SUM')} ${_o('=')} ${_n(0)};\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(10)})\n    {\n        ${_v('$SUM')} ${_o('+=')} ${_v('$N')};\n        ${_v('$N')} ${_o('++')};\n    }\n    ${_k('echo')} ${_v('$SUM')};\n${phpEnd}`,
-                s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(1)};\n    ${_v('SUM')} ${_k('NUMBER')} ${_o(':=')} ${_n(0)};`, `    ${_k('WHILE')} (${_v('N')} ${_o('<=')} ${_n(10)})\n    ${_k('LOOP')}\n        ${_v('SUM')} ${_o(':=')} ${_v('SUM')} ${_o('+')} ${_v('N')};\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(1)};\n    ${_k('END LOOP')};\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('SUM')});`)
-            },
-            {
-                nPHP: "For Loop",
-                nSQL: "For Loop",
-                p: `${phpStart}\n    ${_v('$SUM')} ${_o('=')} ${_n(0)};\n    ${_k('for')} (${_v('$N')} ${_o('=')} ${_n(1)}; ${_v('$N')} ${_o('<=')} ${_n(10)}; ${_v('$N')} ${_o('++')})\n    {\n        ${_v('$SUM')} ${_o('+=')} ${_v('$N')};\n    }\n    ${_k('echo')} ${_v('$SUM')};\n${phpEnd}`,
-                s: sqlWrap(`    ${_v('SUM')} ${_k('NUMBER')} ${_o(':=')} ${_n(0)};`, `    ${_k('FOR')} ${_v('N')} ${_k('IN')} ${_n(1)}..${_n(10)}\n    ${_k('LOOP')}\n        ${_v('SUM')} ${_o(':=')} ${_v('SUM')} ${_o('+')} ${_v('N')};\n    ${_k('END LOOP')};\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('SUM')});`)
-            }
-        ],
-        o: "55"
+    /* --- OUTPUT GENERATOR --- */
+    function genSeq(start, end, step, op = '+') {
+        let res = [];
+        if(op === '+') { for(let i=start; i<=end; i+=step) res.push(i); }
+        if(op === '-') { for(let i=start; i>=end; i-=step) res.push(i); }
+        return res.join('\n');
     }
-];
 
-const list = document.getElementById('list');
-const display = document.getElementById('display');
-const sidebar = document.getElementById('sidebar');
-const btnPrev = document.getElementById('btn-prev');
-const btnNext = document.getElementById('btn-next');
-let curIdx = -1;
+    /* --- LESSON DATA --- */
+    const lessons = [
+        {
+            t: "1. String Concatenation",
+            p: `${phpStart}\n    ${_v('$S1')} ${_o('=')} ${_s('"I love"')};\n    ${_v('$S2')} ${_o('=')} ${_s('" my country "')};\n    ${_v('$S3')} ${_o('=')} ${_v('$S1')} ${_o('.')} ${_v('$S2')};\n    ${_k('echo')} ${_v('$S3')} ${_o('.')} ${_s('"India"')};\n${phpEnd}`,
+            s: sqlWrap(`    ${_v('S1')} ${_k('VARCHAR2')}(${_n(20)}) ${_o(':=')} ${_s("'I love'")};\n    ${_v('S2')} ${_k('VARCHAR2')}(${_n(20)}) ${_o(':=')} ${_s("' my country '")};\n    ${_v('S3')} ${_k('VARCHAR2')}(${_n(50)});`, `    ${_v('S3')} ${_o(':=')} ${_v('S1')} ${_o('||')} ${_v('S2')};\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('S3')} ${_o('||')} ${_s("'India'")});`),
+            o: "I love my country India"
+        },
+        {
+            t: "2. Arithmetic Operators",
+            p: `${phpStart}\n    ${_v('$a')} ${_o('=')} ${_n(5)};\n    ${_v('$b')} ${_o('=')} ${_n(2)};\n\n    ${_k('echo')} ${_s('"Addition "')} ${_o('.')} (${_v('$a')} ${_o('+')} ${_v('$b')});\n    ${_k('echo')} ${_s('"&lt;br&gt;Subtraction "')} ${_o('.')} (${_v('$a')} ${_o('-')} ${_v('$b')});\n    ${_k('echo')} ${_s('"&lt;br&gt;Multiplication "')} ${_o('.')} (${_v('$a')} ${_o('*')} ${_v('$b')});\n    ${_k('echo')} ${_s('"&lt;br&gt;Division "')} ${_o('.')} (${_v('$a')} ${_o('/')} ${_v('$b')});\n    ${_k('echo')} ${_s('"&lt;br&gt;Modulus "')} ${_o('.')} (${_v('$a')} ${_o('%')} ${_v('$b')});\n    ${_k('echo')} ${_s('"&lt;br&gt;Exponent "')} ${_o('.')} (${_v('$a')} ${_o('**')} ${_v('$b')});\n${phpEnd}`,
+            s: sqlWrap(`    ${_v('a')} ${_k('NUMBER')} ${_o(':=')} ${_n(5)};\n    ${_v('b')} ${_k('NUMBER')} ${_o(':=')} ${_n(2)};`, `    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Addition '")} ${_o('||')} (${_v('a')} ${_o('+')} ${_v('b')}));\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Subtraction '")} ${_o('||')} (${_v('a')} ${_o('-')} ${_v('b')}));\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Multiplication '")} ${_o('||')} (${_v('a')} ${_o('*')} ${_v('b')}));\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Division '")} ${_o('||')} (${_v('a')} ${_o('/')} ${_v('b')}));\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Modulus '")} ${_o('||')} ${_k('MOD')}(${_v('a')}, ${_v('b')}));\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Exponent '")} ${_o('||')} ${_k('POWER')}(${_v('a')}, ${_v('b')}));`),
+            o: "Addition 7\nSubtraction 3\nMultiplication 10\nDivision 2.5\nModulus 1\nExponent 25"
+        },
+        {
+            t: "3. Vote or Not",
+            p: `${phpStart}\n    ${_v('$age')} ${_o('=')} ${_n(22)};` + 
+               phpIf(`${_v('$age')} ${_o('>=')} ${_n(18)}`, `        ${_k('echo')} ${_s('"Yes, you can vote"')};`) +
+               phpElse(`        ${_k('echo')} ${_s('"No, you cannot vote"')};`) + `\n${phpEnd}`,
+            s: sqlWrap(`    ${_v('age')} ${_k('NUMBER')} ${_o(':=')} ${_n(22)};`, 
+               sqlIf(`${_v('age')} ${_o('>=')} ${_n(18)}`, `${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Yes, you can vote'")});`) + `\n` +
+               sqlElse(`${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'No, you cannot vote'")});`) + `\n    ${_k('END IF')};`),
+            o: "Yes, you can vote"
+        },
+        {
+            t: "4. Even or Odd",
+            p: `${phpStart}\n    ${_v('$a')} ${_o('=')} ${_n(31)};` +
+               phpIf(`${_v('$a')} ${_o('%')} ${_n(2)} ${_o('==')} ${_n(0)}`, `        ${_k('echo')} ${_s('"Even"')};`) +
+               phpElse(`        ${_k('echo')} ${_s('"Odd"')};`) + `\n${phpEnd}`,
+            s: sqlWrap(`    ${_v('a')} ${_k('NUMBER')} ${_o(':=')} ${_n(31)};`, 
+               sqlIf(`${_k('MOD')}(${_v('a')}, ${_n(2)}) ${_o('=')} ${_n(0)}`, `${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Even'")});`) + `\n` +
+               sqlElse(`${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Odd'")});`) + `\n    ${_k('END IF')};`),
+            o: "Odd"
+        },
+        {
+            t: "5. Leap Year",
+            p: `${phpStart}\n    ${_v('$y')} ${_o('=')} ${_n(2025)};` +
+               phpIf(`${_v('$y')} ${_o('%')} ${_n(4)} ${_o('==')} ${_n(0)}`, `        ${_k('echo')} ${_s('"Leap"')};`) +
+               phpElse(`        ${_k('echo')} ${_s('"Not Leap"')};`) + `\n${phpEnd}`,
+            s: sqlWrap(`    ${_v('y')} ${_k('NUMBER')} ${_o(':=')} ${_n(2025)};`,
+               sqlIf(`${_k('MOD')}(${_v('y')}, ${_n(4)}) ${_o('=')} ${_n(0)}`, `${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Leap'")});`) + `\n` +
+               sqlElse(`${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Not Leap'")});`) + `\n    ${_k('END IF')};`),
+            o: "Not Leap"
+        },
+        {
+            t: "6. Distinction / Pass / Fail",
+            p: `${phpStart}\n    ${_v('$m')} ${_o('=')} ${_n(75)};` +
+               phpIf(`${_v('$m')} ${_o('>=')} ${_n(85)}`, `        ${_k('echo')} ${_s('"Distinction"')};`) +
+               phpElseIf(`${_v('$m')} ${_o('>=')} ${_n(33)}`, `        ${_k('echo')} ${_s('"Pass"')};`) +
+               phpElse(`        ${_k('echo')} ${_s('"Fail"')};`) + `\n${phpEnd}`,
+            s: sqlWrap(`    ${_v('m')} ${_k('NUMBER')} ${_o(':=')} ${_n(75)};`, 
+               sqlIf(`${_v('m')} ${_o('>=')} ${_n(85)}`, `${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Distinction'")});`) + `\n` +
+               sqlElsif(`${_v('m')} ${_o('>=')} ${_n(33)}`, `${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Pass'")});`) + `\n` +
+               sqlElse(`${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Fail'")});`) + `\n    ${_k('END IF')};`),
+            o: "Pass"
+        },
+        {
+            t: "7. Grading System",
+            p: `${phpStart}\n    ${_v('$m')} ${_o('=')} ${_n(59)};` +
+               phpIf(`${_v('$m')} ${_o('>=')} ${_n(90)}`, `        ${_k('echo')} ${_s('"Grade - A"')};`) +
+               phpElseIf(`${_v('$m')} ${_o('>=')} ${_n(70)}`, `        ${_k('echo')} ${_s('"Grade - B"')};`) +
+               phpElseIf(`${_v('$m')} ${_o('>=')} ${_n(50)}`, `        ${_k('echo')} ${_s('"Grade - C"')};`) +
+               phpElseIf(`${_v('$m')} ${_o('>=')} ${_n(40)}`, `        ${_k('echo')} ${_s('"Grade - D"')};`) +
+               phpElse(`        ${_k('echo')} ${_s('"Grade - E"')};`) + `\n${phpEnd}`,
+            s: sqlWrap(`    ${_v('m')} ${_k('NUMBER')} ${_o(':=')} ${_n(59)};`, `    ${_k('IF')} (${_v('m')} ${_o('>=')} ${_n(90)}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Grade - A'")});\n    ${_k('ELSIF')} (${_v('m')} ${_o('>=')} ${_n(70)}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Grade - B'")});\n    ${_k('ELSIF')} (${_v('m')} ${_o('>=')} ${_n(50)}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Grade - C'")});\n    ${_k('ELSIF')} (${_v('m')} ${_o('>=')} ${_n(40)}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Grade - D'")});\n    ${_k('ELSE')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Grade - E'")});\n    ${_k('END IF')};`),
+            o: "Grade - C"
+        },
+        {
+            t: "8. Greatest of Three Numbers",
+            p: `${phpStart}\n    ${_v('$N_1')} ${_o('=')} ${_n(1000)};\n    ${_v('$N_2')} ${_o('=')} ${_n(20000)};\n    ${_v('$N_3')} ${_o('=')} ${_n(3000)};` +
+               phpIf(`${_v('$N_1')} ${_o('>')} ${_v('$N_2')} ${_o('&&')} ${_v('$N_1')} ${_o('>')} ${_v('$N_3')}`, `        ${_k('echo')} ${_v('$N_1')} ${_o('.')} ${_s('" is Greatest"')};`) +
+               phpElseIf(`${_v('$N_2')} ${_o('>')} ${_v('$N_1')} ${_o('&&')} ${_v('$N_2')} ${_o('>')} ${_v('$N_3')}`, `        ${_k('echo')} ${_v('$N_2')} ${_o('.')} ${_s('" is Greatest"')};`) +
+               phpElse(`        ${_k('echo')} ${_v('$N_3')} ${_o('.')} ${_s('" is Greatest"')};`) + `\n${phpEnd}`,
+            s: sqlWrap(`    ${_v('N_1')} ${_k('NUMBER')} ${_o(':=')} ${_n(1000)};\n    ${_v('N_2')} ${_k('NUMBER')} ${_o(':=')} ${_n(20000)};\n    ${_v('N_3')} ${_k('NUMBER')} ${_o(':=')} ${_n(3000)};`, `    ${_k('IF')} (${_v('N_1')} ${_o('>')} ${_v('N_2')} ${_k('AND')} ${_v('N_1')} ${_o('>')} ${_v('N_3')}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N_1')} ${_o('||')} ${_s("' is Greatest'")});\n    ${_k('ELSIF')} (${_v('N_2')} ${_o('>')} ${_v('N_1')} ${_k('AND')} ${_v('N_2')} ${_o('>')} ${_v('N_3')}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N_2')} ${_o('||')} ${_s("' is Greatest'")});\n    ${_k('ELSE')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N_3')} ${_o('||')} ${_s("' is Greatest'")});\n    ${_k('END IF')};`),
+            o: "20000 is Greatest"
+        },
+        {
+            t: "9. Smallest of Three",
+            p: `${phpStart}\n    ${_v('$N_1')} ${_o('=')} ${_n(1000)};\n    ${_v('$N_2')} ${_o('=')} ${_n(20000)};\n    ${_v('$N_3')} ${_o('=')} ${_n(3000)};` +
+               phpIf(`${_v('$N_1')} ${_o('<')} ${_v('$N_2')} ${_o('&&')} ${_v('$N_1')} ${_o('<')} ${_v('$N_3')}`, `        ${_k('echo')} ${_v('$N_1')} ${_o('.')} ${_s('" is Smallest"')};`) +
+               phpElseIf(`${_v('$N_2')} ${_o('<')} ${_v('$N_1')} ${_o('&&')} ${_v('$N_2')} ${_o('<')} ${_v('$N_3')}`, `        ${_k('echo')} ${_v('$N_2')} ${_o('.')} ${_s('" is Smallest"')};`) +
+               phpElse(`        ${_k('echo')} ${_v('$N_3')} ${_o('.')} ${_s('" is Smallest"')};`) + `\n${phpEnd}`,
+            s: sqlWrap(`    ${_v('N_1')} ${_k('NUMBER')} ${_o(':=')} ${_n(1000)};\n    ${_v('N_2')} ${_k('NUMBER')} ${_o(':=')} ${_n(20000)};\n    ${_v('N_3')} ${_k('NUMBER')} ${_o(':=')} ${_n(3000)};`, `    ${_k('IF')} (${_v('N_1')} ${_o('<')} ${_v('N_2')} ${_k('AND')} ${_v('N_1')} ${_o('<')} ${_v('N_3')}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N_1')} ${_o('||')} ${_s("' is Smallest'")});\n    ${_k('ELSIF')} (${_v('N_2')} ${_o('<')} ${_v('N_1')} ${_k('AND')} ${_v('N_2')} ${_o('<')} ${_v('N_3')}) ${_k('THEN')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N_2')} ${_o('||')} ${_s("' is Smallest'")});\n    ${_k('ELSE')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N_3')} ${_o('||')} ${_s("' is Smallest'")});\n    ${_k('END IF')};`),
+            o: "1000 is Smallest"
+        },
+        {
+            t: "10. Day of Week",
+            p: `${phpStart}\n    ${_v('$D')} ${_o('=')} ${_n(5)};\n    ${_k('switch')} (${_v('$D')})\n    {\n` +
+               `        ${_k('case')} ${_n(1)}:\n            ${_k('echo')} ${_s('"Monday"')};\n            ${_k('break')};\n` +
+               `        ${_k('case')} ${_n(2)}:\n            ${_k('echo')} ${_s('"Tuesday"')};\n            ${_k('break')};\n` +
+               `        ${_k('case')} ${_n(3)}:\n            ${_k('echo')} ${_s('"Wednesday"')};\n            ${_k('break')};\n` +
+               `        ${_k('case')} ${_n(4)}:\n            ${_k('echo')} ${_s('"Thursday"')};\n            ${_k('break')};\n` +
+               `        ${_k('case')} ${_n(5)}:\n            ${_k('echo')} ${_s('"Friday"')};\n            ${_k('break')};\n` +
+               `        ${_k('case')} ${_n(6)}:\n            ${_k('echo')} ${_s('"Saturday"')};\n            ${_k('break')};\n` +
+               `        ${_k('case')} ${_n(7)}:\n            ${_k('echo')} ${_s('"Sunday"')};\n            ${_k('break')};\n` +
+               `        ${_k('default')}:\n            ${_k('echo')} ${_s('"Invalid Number"')};\n    }\n${phpEnd}`,
+            s: sqlWrap(`    ${_v('D')} ${_k('NUMBER')} ${_o(':=')} ${_n(5)};`, `    ${_k('CASE')} ${_v('D')}\n        ${_k('WHEN')} ${_n(1)} ${_k('THEN')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Monday'")});\n        ${_k('WHEN')} ${_n(2)} ${_k('THEN')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Tuesday'")});\n        ${_k('WHEN')} ${_n(3)} ${_k('THEN')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Wednesday'")});\n        ${_k('WHEN')} ${_n(4)} ${_k('THEN')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Thursday'")});\n        ${_k('WHEN')} ${_n(5)} ${_k('THEN')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Friday'")});\n        ${_k('WHEN')} ${_n(6)} ${_k('THEN')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Saturday'")});\n        ${_k('WHEN')} ${_n(7)} ${_k('THEN')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Sunday'")});\n        ${_k('ELSE')}\n            ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Invalid Number'")});\n    ${_k('END CASE')};`),
+            o: "Friday"
+        },
+        {
+            t: "11. Area of Rectangle",
+            p: `${phpStart}\n    ${_v('$L')} ${_o('=')} ${_n(50)};\n    ${_v('$W')} ${_o('=')} ${_n(20)};\n    ${_v('$A')} ${_o('=')} ${_v('$L')} ${_o('*')} ${_v('$W')};\n    ${_k('echo')} ${_s('"Area = "')} ${_o('.')} ${_v('$A')};\n${phpEnd}`,
+            s: sqlWrap(`    ${_v('L')} ${_k('NUMBER')} ${_o(':=')} ${_n(50)};\n    ${_v('W')} ${_k('NUMBER')} ${_o(':=')} ${_n(20)};\n    ${_v('A')} ${_k('NUMBER')};`, `    ${_v('A')} ${_o(':=')} ${_v('L')} ${_o('*')} ${_v('W')};\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Area = '")} ${_o('||')} ${_v('A')});`),
+            o: "Area = 1000"
+        },
+        {
+            t: "12. Area of Square",
+            p: `${phpStart}\n    ${_v('$S')} ${_o('=')} ${_n(70)};\n    ${_v('$Ar')} ${_o('=')} ${_v('$S')} ${_o('*')} ${_v('$S')};\n    ${_k('echo')} ${_s('"Area = "')} ${_o('.')} ${_v('$Ar')};\n${phpEnd}`,
+            s: sqlWrap(`    ${_v('S')} ${_k('NUMBER')} ${_o(':=')} ${_n(70)};\n    ${_v('Ar')} ${_k('NUMBER')};`, `    ${_v('Ar')} ${_o(':=')} ${_v('S')} ${_o('*')} ${_v('S')};\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Area = '")} ${_o('||')} ${_v('Ar')});`),
+            o: "Area = 4900"
+        },
+        {
+            t: "13. Area of Triangle",
+            p: `${phpStart}\n    ${_v('$H')} ${_o('=')} ${_n(40)};\n    ${_v('$B')} ${_o('=')} ${_n(20)};\n    ${_v('$AR')} ${_o('=')} ${_n(0.5)} ${_o('*')} ${_v('$B')} ${_o('*')} ${_v('$H')};\n    ${_k('echo')} ${_s('"Area = "')} ${_o('.')} ${_v('$AR')};\n${phpEnd}`,
+            s: sqlWrap(`    ${_v('H')} ${_k('NUMBER')} ${_o(':=')} ${_n(40)};\n    ${_v('B')} ${_k('NUMBER')} ${_o(':=')} ${_n(20)};\n    ${_v('AR')} ${_k('NUMBER')};`, `    ${_v('AR')} ${_o(':=')} ${_n(0.5)} ${_o('*')} ${_v('B')} ${_o('*')} ${_v('H')};\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Area = '")} ${_o('||')} ${_v('AR')});`),
+            o: "Area = 400"
+        },
+        {
+            t: "14. Area of Circle",
+            p: `${phpStart}\n    ${_v('$Rad')} ${_o('=')} ${_n(10)};\n    ${_v('$A')} ${_o('=')} ${_n(3.14)} ${_o('*')} ${_v('$Rad')} ${_o('**')} ${_n(2)};\n    ${_k('echo')} ${_s('"Area = "')} ${_o('.')} ${_v('$A')};\n${phpEnd}`,
+            s: sqlWrap(`    ${_v('Rad')} ${_k('NUMBER')} ${_o(':=')} ${_n(10)};\n    ${_v('A')} ${_k('NUMBER')};`, `    ${_v('A')} ${_o(':=')} ${_n(3.14)} ${_o('*')} ${_k('POWER')}(${_v('Rad')}, ${_n(2)});\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_s("'Area = '")} ${_o('||')} ${_v('A')});`),
+            o: "Area = 314"
+        },
+        {
+            t: "15. Natural Number Series",
+            loops: [
+                {
+                    nPHP: "Do-While Loop",
+                    nSQL: "Basic Loop",
+                    p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(1)};\n    ${_k('do')}\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('++')};\n    }\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(20)});\n${phpEnd}`,
+                    s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(1)};`, `    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(1)};\n        ${_k('EXIT WHEN')} ${_v('N')} ${_o('>')} ${_n(20)};\n    ${_k('END LOOP')};`)
+                },
+                {
+                    nPHP: "While Loop",
+                    nSQL: "While Loop",
+                    p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(1)};\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(20)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('++')};\n    }\n${phpEnd}`,
+                    s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(1)};`, `    ${_k('WHILE')} (${_v('N')} ${_o('<=')} ${_n(20)})\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(1)};\n    ${_k('END LOOP')};`)
+                },
+                {
+                    nPHP: "For Loop",
+                    nSQL: "For Loop",
+                    p: `${phpStart}\n    ${_k('for')} (${_v('$N')} ${_o('=')} ${_n(1)}; ${_v('$N')} ${_o('<=')} ${_n(20)}; ${_v('$N')} ${_o('++')})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n    }\n${phpEnd}`,
+                    s: sqlWrap(``, `    ${_k('FOR')} ${_v('N')} ${_k('IN')} ${_n(1)}..${_n(20)}\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n    ${_k('END LOOP')};`)
+                }
+            ],
+            o: genSeq(1, 20, 1)
+        },
+        {
+            t: "16. Even Number Series",
+            loops: [
+                {
+                    nPHP: "Do-While Loop",
+                    nSQL: "Basic Loop",
+                    p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(2)};\n    ${_k('do')}\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('=')} ${_v('$N')} ${_o('+')} ${_n(2)};\n    }\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(20)});\n${phpEnd}`,
+                    s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(2)};`, `    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(2)};\n        ${_k('EXIT WHEN')} ${_v('N')} ${_o('>')} ${_n(20)};\n    ${_k('END LOOP')};`)
+                },
+                {
+                    nPHP: "While Loop",
+                    nSQL: "While Loop",
+                    p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(2)};\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(20)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('=')} ${_v('$N')} ${_o('+')} ${_n(2)};\n    }\n${phpEnd}`,
+                    s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(2)};`, `    ${_k('WHILE')} (${_v('N')} ${_o('<=')} ${_n(20)})\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(2)};\n    ${_k('END LOOP')};`)
+                },
+                {
+                    nPHP: "For Loop",
+                    nSQL: "For Loop",
+                    p: `${phpStart}\n    ${_k('for')} (${_v('$N')} ${_o('=')} ${_n(2)}; ${_v('$N')} ${_o('<=')} ${_n(20)}; ${_v('$N')} ${_o('=')} ${_v('$N')} ${_o('+')} ${_n(2)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n    }\n${phpEnd}`,
+                    s: sqlWrap(``, `    ${_k('FOR')} ${_v('N')} ${_k('IN')} ${_n(1)}..${_n(10)}\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')} ${_o('*')} ${_n(2)});\n    ${_k('END LOOP')};`)
+                }
+            ],
+            o: genSeq(2, 20, 2)
+        },
+        {
+            t: "17. Odd Number Series",
+            loops: [
+                {
+                    nPHP: "Do-While Loop",
+                    nSQL: "Basic Loop",
+                    p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(1)};\n    ${_k('do')}\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('=')} ${_v('$N')} ${_o('+')} ${_n(2)};\n    }\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(20)});\n${phpEnd}`,
+                    s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(1)};`, `    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(2)};\n        ${_k('EXIT WHEN')} ${_v('N')} ${_o('>')} ${_n(20)};\n    ${_k('END LOOP')};`)
+                },
+                {
+                    nPHP: "While Loop",
+                    nSQL: "While Loop",
+                    p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(1)};\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(20)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('=')} ${_v('$N')} ${_o('+')} ${_n(2)};\n    }\n${phpEnd}`,
+                    s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(1)};`, `    ${_k('WHILE')} (${_v('N')} ${_o('<=')} ${_n(20)})\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(2)};\n    ${_k('END LOOP')};`)
+                },
+                {
+                    nPHP: "For Loop",
+                    nSQL: "For Loop",
+                    p: `${phpStart}\n    ${_k('for')} (${_v('$N')} ${_o('=')} ${_n(1)}; ${_v('$N')} ${_o('<=')} ${_n(20)}; ${_v('$N')} ${_o('=')} ${_v('$N')} ${_o('+')} ${_n(2)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n    }\n${phpEnd}`,
+                    s: sqlWrap(``, `    ${_k('FOR')} ${_v('N')} ${_k('IN')} ${_n(0)}..${_n(9)}\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')} ${_o('*')} ${_n(2)} ${_o('+')} ${_n(1)});\n    ${_k('END LOOP')};`)
+                }
+            ],
+            o: genSeq(1, 19, 2)
+        },
+        {
+            t: "18. Table of a Number",
+            loops: [
+                {
+                    nPHP: "Do-While Loop (Table of 3)",
+                    nSQL: "Basic Loop (Table of 3)",
+                    p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(3)};\n    ${_k('do')}\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('=')} ${_v('$N')} ${_o('+')} ${_n(3)};\n    }\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(30)});\n${phpEnd}`,
+                    s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(3)};`, `    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(3)};\n        ${_k('EXIT WHEN')} ${_v('N')} ${_o('>')} ${_n(30)};\n    ${_k('END LOOP')};`)
+                },
+                {
+                    nPHP: "While Loop (Table of 5)",
+                    nSQL: "While Loop (Table of 5)",
+                    p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(5)};\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(50)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('=')} ${_v('$N')} ${_o('+')} ${_n(5)};\n    }\n${phpEnd}`,
+                    s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(5)};`, `    ${_k('WHILE')} (${_v('N')} ${_o('<=')} ${_n(50)})\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(5)};\n    ${_k('END LOOP')};`)
+                },
+                {
+                    nPHP: "For Loop (Table of 11)",
+                    nSQL: "For Loop (Table of 11)",
+                    p: `${phpStart}\n    ${_k('for')} (${_v('$N')} ${_o('=')} ${_n(11)}; ${_v('$N')} ${_o('<=')} ${_n(110)}; ${_v('$N')} ${_o('=')} ${_v('$N')} ${_o('+')} ${_n(11)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n    }\n${phpEnd}`,
+                    s: sqlWrap(``, `    ${_k('FOR')} ${_v('N')} ${_k('IN')} ${_n(1)}..${_n(10)}\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')} ${_o('*')} ${_n(11)});\n    ${_k('END LOOP')};`)
+                }
+            ],
+            o: genSeq(3, 30, 3) + "\n\n" + genSeq(5, 50, 5) + "\n\n" + genSeq(11, 110, 11)
+        },
+        {
+            t: "19. Series of Numbers",
+            loops: [
+                {
+                    nPHP: "Do-While Loop (3, 8, 13 ... 48)",
+                    nSQL: "Basic Loop (3, 8, 13 ... 48)",
+                    p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(3)};\n    ${_k('do')}\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('=')} ${_v('$N')} ${_o('+')} ${_n(5)};\n    }\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(48)});\n${phpEnd}`,
+                    s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(3)};`, `    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(5)};\n        ${_k('EXIT WHEN')} ${_v('N')} ${_o('>')} ${_n(48)};\n    ${_k('END LOOP')};`)
+                },
+                {
+                    nPHP: "While Loop (4, 11, 18 ... 60)",
+                    nSQL: "While Loop (4, 11, 18 ... 60)",
+                    p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(4)};\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(60)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n        ${_v('$N')} ${_o('=')} ${_v('$N')} ${_o('+')} ${_n(7)};\n    }\n${phpEnd}`,
+                    s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(4)};`, `    ${_k('WHILE')} (${_v('N')} ${_o('<=')} ${_n(60)})\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')});\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(7)};\n    ${_k('END LOOP')};`)
+                },
+                {
+                    nPHP: "For Loop (50, 45, 40 ... 5)",
+                    nSQL: "For Loop (50, 45, 40 ... 5)",
+                    p: `${phpStart}\n    ${_k('for')} (${_v('$N')} ${_o('=')} ${_n(50)}; ${_v('$N')} ${_o('>=')} ${_n(5)}; ${_v('$N')} ${_o('=')} ${_v('$N')} ${_o('-')} ${_n(5)})\n    {\n        ${_k('echo')} ${_v('$N')} ${_o('.')} ${_s('"&lt;br&gt;"')};\n    }\n${phpEnd}`,
+                    s: sqlWrap(``, `    ${_k('FOR')} ${_v('N')} ${_k('IN')} ${_k('REVERSE')} ${_n(1)}..${_n(10)}\n    ${_k('LOOP')}\n        ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('N')} ${_o('*')} ${_n(5)});\n    ${_k('END LOOP')};`)
+                }
+            ],
+            o: genSeq(3, 48, 5) + "\n\n" + genSeq(4, 60, 7) + "\n\n" + genSeq(50, 5, 5, '-')
+        },
+        {
+            t: "20. Sum of First Ten Natural Numbers",
+            loops: [
+                {
+                    nPHP: "Do-While Loop",
+                    nSQL: "Basic Loop",
+                    p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(1)};\n    ${_v('$SUM')} ${_o('=')} ${_n(0)};\n    ${_k('do')}\n    {\n        ${_v('$SUM')} ${_o('=')} ${_v('$SUM')} ${_o('+')} ${_v('$N')};\n        ${_v('$N')} ${_o('++')};\n    }\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(10)});\n    ${_k('echo')} ${_v('$SUM')};\n${phpEnd}`,
+                    s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(1)};\n    ${_v('SUM')} ${_k('NUMBER')} ${_o(':=')} ${_n(0)};`, `    ${_k('LOOP')}\n        ${_v('SUM')} ${_o(':=')} ${_v('SUM')} ${_o('+')} ${_v('N')};\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(1)};\n        ${_k('EXIT WHEN')} ${_v('N')} ${_o('>')} ${_n(10)};\n    ${_k('END LOOP')};\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('SUM')});`)
+                },
+                {
+                    nPHP: "While Loop",
+                    nSQL: "While Loop",
+                    p: `${phpStart}\n    ${_v('$N')} ${_o('=')} ${_n(1)};\n    ${_v('$SUM')} ${_o('=')} ${_n(0)};\n    ${_k('while')} (${_v('$N')} ${_o('<=')} ${_n(10)})\n    {\n        ${_v('$SUM')} ${_o('=')} ${_v('$SUM')} ${_o('+')} ${_v('$N')};\n        ${_v('$N')} ${_o('++')};\n    }\n    ${_k('echo')} ${_v('$SUM')};\n${phpEnd}`,
+                    s: sqlWrap(`    ${_v('N')} ${_k('NUMBER')} ${_o(':=')} ${_n(1)};\n    ${_v('SUM')} ${_k('NUMBER')} ${_o(':=')} ${_n(0)};`, `    ${_k('WHILE')} (${_v('N')} ${_o('<=')} ${_n(10)})\n    ${_k('LOOP')}\n        ${_v('SUM')} ${_o(':=')} ${_v('SUM')} ${_o('+')} ${_v('N')};\n        ${_v('N')} ${_o(':=')} ${_v('N')} ${_o('+')} ${_n(1)};\n    ${_k('END LOOP')};\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('SUM')});`)
+                },
+                {
+                    nPHP: "For Loop",
+                    nSQL: "For Loop",
+                    p: `${phpStart}\n    ${_v('$SUM')} ${_o('=')} ${_n(0)};\n    ${_k('for')} (${_v('$N')} ${_o('=')} ${_n(1)}; ${_v('$N')} ${_o('<=')} ${_n(10)}; ${_v('$N')} ${_o('++')})\n    {\n        ${_v('$SUM')} ${_o('=')} ${_v('$SUM')} ${_o('+')} ${_v('$N')};\n    }\n    ${_k('echo')} ${_v('$SUM')};\n${phpEnd}`,
+                    s: sqlWrap(`    ${_v('SUM')} ${_k('NUMBER')} ${_o(':=')} ${_n(0)};`, `    ${_k('FOR')} ${_v('N')} ${_k('IN')} ${_n(1)}..${_n(10)}\n    ${_k('LOOP')}\n        ${_v('SUM')} ${_o(':=')} ${_v('SUM')} ${_o('+')} ${_v('N')};\n    ${_k('END LOOP')};\n    ${_k('DBMS_OUTPUT.PUT_LINE')}(${_v('SUM')});`)
+                }
+            ],
+            o: "55"
+        }
+    ];
 
-lessons.forEach((l, i) => {
-    const li = document.createElement('li');
-    li.textContent = l.t;
-    li.onclick = () => { render(i); sidebar.classList.remove('active'); };
-    list.appendChild(li);
+    /* --- DOM ELEMENTS & INITIALIZATION --- */
+    const listEl = document.getElementById('list');
+    const displayEl = document.getElementById('display');
+    const sidebarEl = document.getElementById('sidebar');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    let curIdx = -1;
+
+    // Populate Sidebar
+    lessons.forEach((l, i) => {
+        const li = document.createElement('li');
+        li.textContent = l.t;
+        li.onclick = () => { render(i); sidebarEl.classList.remove('active'); };
+        listEl.appendChild(li);
+    });
+
+    // Render Logic
+    function render(i) {
+        curIdx = i;
+        const l = lessons[i];
+        
+        let html = `<div class="card"><h2>${l.t}</h2>`;
+        
+        if(l.loops) {
+            html += l.loops.map(loop => `
+                <div class="row">
+                    <div class="col">
+                        <span class="label">PHP - ${loop.nPHP}</span>
+                        <div class="code-box">${loop.p}</div>
+                    </div>
+                    <div class="col">
+                        <span class="label">PL/SQL - ${loop.nSQL}</span>
+                        <div class="code-box">${loop.s}</div>
+                    </div>
+                </div>`).join('');
+        } else {
+            html += `
+                <div class="row">
+                    <div class="col">
+                        <span class="label">PHP</span>
+                        <div class="code-box">${l.p}</div>
+                    </div>
+                    <div class="col">
+                        <span class="label">PL/SQL</span>
+                        <div class="code-box">${l.s}</div>
+                    </div>
+                </div>`;
+        }
+
+        html += `<div class="out"><span class="out-lbl">OUTPUT</span>${l.o.replace(/\n/g, '<br>')}</div></div>`;
+        displayEl.innerHTML = html;
+        
+        btnPrev.disabled = i === 0;
+        btnNext.disabled = i === lessons.length - 1;
+        btnPrev.onclick = () => render(i - 1);
+        btnNext.onclick = () => render(i + 1);
+    }
+
+    // Menu Toggle
+    document.getElementById('btn-menu').onclick = () => sidebarEl.classList.toggle('active');
+
 });
-
-function render(i) {
-    curIdx = i;
-    const l = lessons[i];
-    
-    let html = `<div class="card"><h2>${l.t}</h2>`;
-    
-    if(l.loops) {
-        html += l.loops.map(loop => `
-            <div class="row">
-                <div class="col">
-                    <span class="label">PHP - ${loop.nPHP}</span>
-                    <div class="code-box">${loop.p}</div>
-                </div>
-                <div class="col">
-                    <span class="label">PL/SQL - ${loop.nSQL}</span>
-                    <div class="code-box">${loop.s}</div>
-                </div>
-            </div>`).join('');
-    } else {
-        html += `
-            <div class="row">
-                <div class="col"><span class="label">PHP</span><div class="code-box">${l.p}</div></div>
-                <div class="col"><span class="label">PL/SQL</span><div class="code-box">${l.s}</div></div>
-            </div>`;
-    }
-
-    html += `<div class="out"><span class="out-lbl">OUTPUT</span>${l.o.replace(/\n/g, '<br>')}</div></div>`;
-    display.innerHTML = html;
-    
-    btnPrev.disabled = i === 0;
-    btnNext.disabled = i === lessons.length - 1;
-}
-
-document.getElementById('btn-menu').onclick = () => sidebar.classList.toggle('active');
-btnPrev.onclick = () => curIdx > 0 && render(curIdx - 1);
-btnNext.onclick = () => curIdx < lessons.length - 1 && render(curIdx + 1);
-
 </script>
 </body>
 </html>
